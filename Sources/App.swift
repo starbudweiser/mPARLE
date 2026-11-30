@@ -20,6 +20,7 @@ final class AppDelegate: NSObject, NSApplicationDelegate {
 
     func applicationDidFinishLaunching(_ n: Notification) {
         applyTheme()
+        NSApp.mainMenu = editMenu()
         NSApp.servicesProvider = self
         item = NSStatusBar.system.statusItem(withLength: NSStatusItem.variableLength)
         if let b = item.button {
@@ -47,6 +48,25 @@ final class AppDelegate: NSObject, NSApplicationDelegate {
     }
 
     func applicationShouldTerminateAfterLastWindowClosed(_ s: NSApplication) -> Bool { false }
+
+    /// Menu « Édition » : invisible pour une appli de barre de menus, mais sans lui ⌘X, ⌘C, ⌘V, ⌘A et ⌘Z restent sans effet dans les champs.
+    private func editMenu() -> NSMenu {
+        let edit = NSMenu(title: L.t("menu.edit"))
+        func add(_ key: String, _ sel: Selector, _ eq: String, _ mods: NSEvent.ModifierFlags = .command) {
+            let i = edit.addItem(withTitle: L.t(key), action: sel, keyEquivalent: eq); i.keyEquivalentModifierMask = mods
+        }
+        add("edit.undo", Selector(("undo:")), "z")
+        add("edit.redo", Selector(("redo:")), "z", [.command, .shift])
+        edit.addItem(.separator())
+        add("edit.cut", #selector(NSText.cut(_:)), "x")
+        add("edit.copy", #selector(NSText.copy(_:)), "c")
+        add("edit.paste", #selector(NSText.paste(_:)), "v")
+        add("edit.selectall", #selector(NSText.selectAll(_:)), "a")
+        let bar = NSMenu()
+        bar.addItem(NSMenuItem())   // premier emplacement : menu de l'appli
+        bar.addItem(NSMenuItem()); bar.items[1].submenu = edit
+        return bar
+    }
 
     // Menu sous l'icône (jamais statusItem.menu)
     @objc private func openMenu() {

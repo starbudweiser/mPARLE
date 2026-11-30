@@ -16,6 +16,17 @@ enum About {
     private static var window: NSWindow?
     private static let sideMargin: CGFloat = 28, textWidth: CGFloat = 300
 
+    // Lien « Soutenir » (règle Socle) : facultatif, discret, seulement dans cette fenêtre.
+    private final class SupportOpener: NSObject { @objc func go() { NSWorkspace.shared.open(URL(string: "https://github.com/sponsors/starbudweiser")!) } }
+    private static let supportOpener = SupportOpener()
+    private static func supportLink() -> NSButton {
+        let b = NSButton(title: "", target: supportOpener, action: #selector(SupportOpener.go))
+        b.isBordered = false
+        b.attributedTitle = NSAttributedString(string: "♥ " + L.t("about.support"), attributes: [
+            .font: NSFont.systemFont(ofSize: 12, weight: .medium), .foregroundColor: NSColor(Theme.text), .underlineStyle: NSUnderlineStyle.single.rawValue])
+        return b
+    }
+
     static func show() {
         if window == nil { window = makeWindow() }
         window?.center(); window?.present()
@@ -41,7 +52,7 @@ enum About {
             label(L.t("about.version", info["CFBundleShortVersionString"] as? String ?? "?", info["CFBundleVersion"] as? String ?? "?"), secondary: true),
             label(L.t("about.tagline")), label(L.t("about.authors"), bold: true), label(L.t("about.license")),
             label(L.t("about.disclaimer"), secondary: true), label(L.t("about.credit"), secondary: true),
-            label(L.t("about.collection"), secondary: true)]
+            label(L.t("about.collection"), secondary: true), supportLink()]
         let stack = NSStackView(views: views)
         stack.orientation = .vertical; stack.alignment = .centerX; stack.spacing = 12
         stack.setCustomSpacing(6, after: views[1]); stack.setCustomSpacing(18, after: views[2])

@@ -22,6 +22,7 @@ enum L {
     private static let fr: [String: String] = [
         "menu.translate": "Traduire la sélection", "menu.quick": "Saisie rapide", "menu.history": "Historique",
         "menu.settings": "Réglages…", "menu.about": "À propos de mPARLE", "menu.quit": "Quitter mPARLE",
+        "menu.edit": "Édition", "edit.undo": "Annuler", "edit.redo": "Rétablir", "edit.cut": "Couper", "edit.copy": "Copier", "edit.paste": "Coller", "edit.selectall": "Tout sélectionner",
         "bubble.translating": "Traduction…", "bubble.replace": "Remplacer", "bubble.copy": "Copier", "bubble.copied": "Copié",
         "bubble.speak": "Écouter", "bubble.quality": "Meilleure qualité ✦", "bubble.auto": "Auto · %@",
         "bubble.nosel": "Aucun texte sélectionné.", "bubble.needAX": "Autorisez mPARLE dans Réglages Système › Confidentialité › Accessibilité.",
@@ -51,6 +52,7 @@ enum L {
         "hist.title": "Historique", "hist.empty": "Rien pour l'instant", "hist.empty.sub": "Activez l'historique dans les réglages pour garder vos traductions.",
         "hist.clear": "Effacer", "rec.press": "Tapez le raccourci…",
         "about.collection": "Fait partie du DESKTOP MAC TOOLKIT",
+        "about.support": "Soutenir le projet",
         "about.menu": "À propos de mPARLE", "about.version": "Version %@ (%@)",
         "about.tagline": "Traduction rapide de n'importe quel texte sélectionné, gratuite et locale d'abord.",
         "about.authors": "Starbudweiser & Claude Code (Anthropic)", "about.license": "Licence MIT. © 2026 Starbudweiser.",
@@ -64,6 +66,7 @@ enum L {
     private static let en: [String: String] = [
         "menu.translate": "Translate selection", "menu.quick": "Quick input", "menu.history": "History",
         "menu.settings": "Settings…", "menu.about": "About mPARLE", "menu.quit": "Quit mPARLE",
+        "menu.edit": "Edit", "edit.undo": "Undo", "edit.redo": "Redo", "edit.cut": "Cut", "edit.copy": "Copy", "edit.paste": "Paste", "edit.selectall": "Select All",
         "bubble.translating": "Translating…", "bubble.replace": "Replace", "bubble.copy": "Copy", "bubble.copied": "Copied",
         "bubble.speak": "Listen", "bubble.quality": "Best quality ✦", "bubble.auto": "Auto · %@",
         "bubble.nosel": "No text selected.", "bubble.needAX": "Allow mPARLE in System Settings › Privacy › Accessibility.",
@@ -93,6 +96,7 @@ enum L {
         "hist.title": "History", "hist.empty": "Nothing yet", "hist.empty.sub": "Turn on history in settings to keep your translations.",
         "hist.clear": "Clear", "rec.press": "Type the shortcut…",
         "about.collection": "Part of the DESKTOP MAC TOOLKIT",
+        "about.support": "Support the project",
         "about.menu": "About mPARLE", "about.version": "Version %@ (%@)",
         "about.tagline": "Fast translation of any selected text, free and local first.",
         "about.authors": "Starbudweiser & Claude Code (Anthropic)", "about.license": "MIT License. © 2026 Starbudweiser.",
@@ -106,6 +110,7 @@ enum L {
     private static let es: [String: String] = [
         "menu.translate": "Traducir la selección", "menu.quick": "Entrada rápida", "menu.history": "Historial",
         "menu.settings": "Ajustes…", "menu.about": "Acerca de mPARLE", "menu.quit": "Salir de mPARLE",
+        "menu.edit": "Edición", "edit.undo": "Deshacer", "edit.redo": "Rehacer", "edit.cut": "Cortar", "edit.copy": "Copiar", "edit.paste": "Pegar", "edit.selectall": "Seleccionar todo",
         "bubble.translating": "Traduciendo…", "bubble.replace": "Reemplazar", "bubble.copy": "Copiar", "bubble.copied": "Copiado",
         "bubble.speak": "Escuchar", "bubble.quality": "Mejor calidad ✦", "bubble.auto": "Auto · %@",
         "bubble.nosel": "Ningún texto seleccionado.", "bubble.needAX": "Autoriza mPARLE en Ajustes del Sistema › Privacidad › Accesibilidad.",
@@ -135,6 +140,7 @@ enum L {
         "hist.title": "Historial", "hist.empty": "Nada por ahora", "hist.empty.sub": "Activa el historial en los ajustes para guardar tus traducciones.",
         "hist.clear": "Borrar", "rec.press": "Escribe el atajo…",
         "about.collection": "Forma parte del DESKTOP MAC TOOLKIT",
+        "about.support": "Apoyar el proyecto",
         "about.menu": "Acerca de mPARLE", "about.version": "Versión %@ (%@)",
         "about.tagline": "Traducción rápida de cualquier texto seleccionado, gratuita y local primero.",
         "about.authors": "Starbudweiser & Claude Code (Anthropic)", "about.license": "Licencia MIT. © 2026 Starbudweiser.",
@@ -148,6 +154,7 @@ enum L {
     private static let it: [String: String] = [
         "menu.translate": "Traduci la selezione", "menu.quick": "Inserimento rapido", "menu.history": "Cronologia",
         "menu.settings": "Impostazioni…", "menu.about": "Informazioni su mPARLE", "menu.quit": "Esci da mPARLE",
+        "menu.edit": "Modifica", "edit.undo": "Annulla", "edit.redo": "Ripristina", "edit.cut": "Taglia", "edit.copy": "Copia", "edit.paste": "Incolla", "edit.selectall": "Seleziona tutto",
         "bubble.translating": "Traduzione…", "bubble.replace": "Sostituisci", "bubble.copy": "Copia", "bubble.copied": "Copiato",
         "bubble.speak": "Ascolta", "bubble.quality": "Migliore qualità ✦", "bubble.auto": "Auto · %@",
         "bubble.nosel": "Nessun testo selezionato.", "bubble.needAX": "Autorizza mPARLE in Impostazioni di Sistema › Privacy › Accessibilità.",
@@ -177,6 +184,7 @@ enum L {
         "hist.title": "Cronologia", "hist.empty": "Ancora niente", "hist.empty.sub": "Attiva la cronologia nelle impostazioni per conservare le traduzioni.",
         "hist.clear": "Cancella", "rec.press": "Digita la scorciatoia…",
         "about.collection": "Fa parte del DESKTOP MAC TOOLKIT",
+        "about.support": "Sostieni il progetto",
         "about.menu": "Informazioni su mPARLE", "about.version": "Versione %@ (%@)",
         "about.tagline": "Traduzione rapida di qualsiasi testo selezionato, gratuita e prima di tutto locale.",
         "about.authors": "Starbudweiser & Claude Code (Anthropic)", "about.license": "Licenza MIT. © 2026 Starbudweiser.",
