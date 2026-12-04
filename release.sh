@@ -12,7 +12,7 @@ git diff --quiet && git diff --cached --quiet || { echo "Modifications non commi
 
 NO_INSTALL=1 ./build_app.sh
 rm -rf "$DIST"
-DIST="$DIST" /Volumes/SKYRIM/TOOLS/MAC/_tools/notarize_app.sh mPARLE.app
+DIST="$DIST" "/Volumes/OWC 6To/TAF/DEV/_TOOLS/notarize_app.sh" mPARLE.app
 ZIP="$DIST/mPARLE-$VERSION.zip"
 mv "$DIST/mPARLE.zip" "$ZIP"
 

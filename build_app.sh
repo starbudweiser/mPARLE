@@ -18,7 +18,7 @@ for l in fr en es it; do mkdir -p "$APP/Contents/Resources/$l.lproj"; cp "Resour
 if [ -n "${DEV:-}" ]; then /usr/libexec/PlistBuddy -c "Set :NSServices:0:NSMenuItem:default 'Traduire avec mPARLE DEV'" -c "Set :NSServices:0:NSPortName 'mPARLE DEV'" "$APP/Contents/Info.plist"; fi
 rm -rf build
 
-SIGN="/Volumes/SKYRIM/TOOLS/MAC/_tools/sign_app.sh"
+SIGN="/Volumes/OWC 6To/TAF/DEV/_TOOLS/sign_app.sh"
 if [ -x "$SIGN" ]; then "$SIGN" "$APP"; else codesign --force --deep -s - "$APP"; fi
 
 if [ -z "${DEV:-}" ] && [ -z "${NO_INSTALL:-}" ]; then
