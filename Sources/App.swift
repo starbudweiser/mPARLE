@@ -28,9 +28,10 @@ final class AppDelegate: NSObject, NSApplicationDelegate {
             img?.isTemplate = true; b.image = img
             b.target = self; b.action = #selector(openMenu); b.sendAction(on: [.leftMouseUp, .rightMouseUp])
         }
-        let h1 = Prefs.hotkey(1), h2 = Prefs.hotkey(2)
+        let h1 = Prefs.hotkey(1), h2 = Prefs.hotkey(2), h3 = Prefs.hotkey(3)
         HotKeys.shared.register(1, code: h1.code, mods: h1.mods) { [weak self] in self?.translateSelection() }
         HotKeys.shared.register(2, code: h2.code, mods: h2.mods) { [weak self] in self?.showQuick() }
+        HotKeys.shared.register(3, code: h3.code, mods: h3.mods) { [weak self] in self?.translateScreen() }
         Timer.scheduledTimer(withTimeInterval: 3600, repeats: true) { _ in Task { @MainActor in Updater.shared.tick() } }
         Task { @MainActor in Updater.shared.tick() }
         if !Selection.trusted() { _ = Selection.trusted(prompt: true) }
@@ -41,6 +42,10 @@ final class AppDelegate: NSObject, NSApplicationDelegate {
             case "settings": showSettings()
             case "history": showHistory()
             case "about": showAbout()
+            case "ocr":   // essai de la lecture sur une image, sans capture d'écran
+                if let f = ProcessInfo.processInfo.environment["MPARLE_OCR_IMAGE"] {
+                    Task { @MainActor in self.showScreenText(await ScreenText.read(URL(fileURLWithPath: f))) }
+                }
             case "bubble": BubbleController.shared.show(text: ProcessInfo.processInfo.environment["MPARLE_DEMO_TEXT"] ?? "", editable: false)
             default: break
             }
@@ -73,8 +78,9 @@ final class AppDelegate: NSObject, NSApplicationDelegate {
         guard let b = item.button else { return }
         let m = NSMenu()
         func add(_ t: String, _ sel: Selector, key: String = "") { let i = NSMenuItem(title: t, action: sel, keyEquivalent: key); i.target = self; m.addItem(i) }
-        let h1 = Prefs.hotkey(1), h2 = Prefs.hotkey(2)
+        let h1 = Prefs.hotkey(1), h2 = Prefs.hotkey(2), h3 = Prefs.hotkey(3)
         add(L.t("menu.translate") + "   " + shortcutLabel(code: h1.code, mods: h1.mods), #selector(translateSelection))
+        add(L.t("menu.screen") + "   " + shortcutLabel(code: h3.code, mods: h3.mods), #selector(translateScreen))
         add(L.t("menu.quick") + "   " + shortcutLabel(code: h2.code, mods: h2.mods), #selector(showQuick))
         add(L.t("menu.history"), #selector(showHistory))
         m.addItem(.separator())
@@ -92,6 +98,20 @@ final class AppDelegate: NSObject, NSApplicationDelegate {
             BubbleController.shared.show(text: g.text, editable: g.editable)
         }
     }
+    @objc func translateScreen() {
+        BubbleController.shared.close()
+        Task { @MainActor in
+            guard CGPreflightScreenCaptureAccess() else {
+                _ = CGRequestScreenCaptureAccess(); BubbleController.shared.showMessage(L.t("bubble.needScreen")); return
+            }
+            guard let t = await ScreenText.grab() else { return }
+            showScreenText(t)
+        }
+    }
+    private func showScreenText(_ t: String) {
+        if t.isEmpty { BubbleController.shared.showMessage(L.t("bubble.notext")) }
+        else { BubbleController.shared.show(text: t, editable: false) }
+    }
     /// Service macOS « Traduire avec mPARLE » (menu Services de toute appli).
     @objc func translateService(_ pboard: NSPasteboard, userData: String, error: AutoreleasingUnsafeMutablePointer<NSString>) {
         guard let t = pboard.string(forType: .string), !t.isEmpty else { return }
@@ -107,6 +127,8 @@ final class AppDelegate: NSObject, NSApplicationDelegate {
         if windows[key] == nil {
             let w = NSWindow(contentRect: NSRect(origin: .zero, size: size), styleMask: [.titled, .closable, .miniaturizable, .resizable], backing: .buffered, defer: false)
             w.title = title; w.isReleasedWhenClosed = false
+            w.titlebarAppearsTransparent = true   // clair sable jusque dans la barre de titre
+            w.backgroundColor = NSColor(name: nil) { $0.bestMatch(from: [.darkAqua, .aqua]) == .darkAqua ? .windowBackgroundColor : NSColor(srgbRed: 0xec / 255, green: 0xe3 / 255, blue: 0xd0 / 255, alpha: 1) }
             w.contentView = NSHostingView(rootView: view())
             w.center(); windows[key] = w
         }

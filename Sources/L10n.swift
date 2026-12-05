@@ -20,6 +20,7 @@ enum L {
     static let tables: [String: [String: String]] = ["fr": fr, "en": en, "es": es, "it": it]
 
     private static let fr: [String: String] = [
+        "menu.screen": "Traduire une zone de l'écran", "set.hk3": "Raccourci de zone d'écran", "set.hk3.sub": "Tracez un rectangle autour du texte à lire", "bubble.notext": "Aucun texte lisible dans cette zone.", "bubble.needScreen": "Autorisez mPARLE dans Réglages Système › Confidentialité › Enregistrement de l'écran, puis relancez l'appli.",
         "menu.translate": "Traduire la sélection", "menu.quick": "Saisie rapide", "menu.history": "Historique",
         "menu.settings": "Réglages…", "menu.about": "À propos de mPARLE", "menu.quit": "Quitter mPARLE",
         "menu.edit": "Édition", "edit.undo": "Annuler", "edit.redo": "Rétablir", "edit.cut": "Couper", "edit.copy": "Copier", "edit.paste": "Coller", "edit.selectall": "Tout sélectionner",
@@ -64,6 +65,7 @@ enum L {
     ]
 
     private static let en: [String: String] = [
+        "menu.screen": "Translate screen area", "set.hk3": "Screen area shortcut", "set.hk3.sub": "Draw a rectangle around the text to read", "bubble.notext": "No readable text in this area.", "bubble.needScreen": "Allow mPARLE in System Settings › Privacy › Screen Recording, then relaunch the app.",
         "menu.translate": "Translate selection", "menu.quick": "Quick input", "menu.history": "History",
         "menu.settings": "Settings…", "menu.about": "About mPARLE", "menu.quit": "Quit mPARLE",
         "menu.edit": "Edit", "edit.undo": "Undo", "edit.redo": "Redo", "edit.cut": "Cut", "edit.copy": "Copy", "edit.paste": "Paste", "edit.selectall": "Select All",
@@ -108,6 +110,7 @@ enum L {
     ]
 
     private static let es: [String: String] = [
+        "menu.screen": "Traducir una zona de la pantalla", "set.hk3": "Atajo de zona de pantalla", "set.hk3.sub": "Dibuja un rectángulo alrededor del texto", "bubble.notext": "No hay texto legible en esta zona.", "bubble.needScreen": "Autoriza mPARLE en Ajustes del Sistema › Privacidad › Grabación de pantalla y reinicia la app.",
         "menu.translate": "Traducir la selección", "menu.quick": "Entrada rápida", "menu.history": "Historial",
         "menu.settings": "Ajustes…", "menu.about": "Acerca de mPARLE", "menu.quit": "Salir de mPARLE",
         "menu.edit": "Edición", "edit.undo": "Deshacer", "edit.redo": "Rehacer", "edit.cut": "Cortar", "edit.copy": "Copiar", "edit.paste": "Pegar", "edit.selectall": "Seleccionar todo",
@@ -152,6 +155,7 @@ enum L {
     ]
 
     private static let it: [String: String] = [
+        "menu.screen": "Traduci un'area dello schermo", "set.hk3": "Scorciatoia area dello schermo", "set.hk3.sub": "Disegna un rettangolo intorno al testo", "bubble.notext": "Nessun testo leggibile in quest'area.", "bubble.needScreen": "Autorizza mPARLE in Impostazioni di Sistema › Privacy › Registrazione schermo, poi riavvia l'app.",
         "menu.translate": "Traduci la selezione", "menu.quick": "Inserimento rapido", "menu.history": "Cronologia",
         "menu.settings": "Impostazioni…", "menu.about": "Informazioni su mPARLE", "menu.quit": "Esci da mPARLE",
         "menu.edit": "Modifica", "edit.undo": "Annulla", "edit.redo": "Ripristina", "edit.cut": "Taglia", "edit.copy": "Copia", "edit.paste": "Incolla", "edit.selectall": "Seleziona tutto",

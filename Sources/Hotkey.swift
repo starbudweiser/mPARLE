@@ -30,7 +30,7 @@ final class HotKeys {
         }, 1, &spec, nil, nil)
     }
     func reload() {
-        for n in 1...2 { let h = Prefs.hotkey(n); register(n, code: h.code, mods: h.mods, action: actions[n] ?? {}) }
+        for n in 1...3 { let h = Prefs.hotkey(n); register(n, code: h.code, mods: h.mods, action: actions[n] ?? {}) }
     }
 }
 

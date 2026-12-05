@@ -43,6 +43,7 @@ struct SettingsView: View {
                 }
                 row(L.t("set.hk1"), L.t("set.hk1.sub")) { ShortcutRecorder(n: 1) }
                 row(L.t("set.hk2"), "") { ShortcutRecorder(n: 2) }
+                row(L.t("set.hk3"), L.t("set.hk3.sub")) { ShortcutRecorder(n: 3) }
                 row(L.t("set.replace"), L.t("set.replace.sub")) { Toggle("", isOn: $replace).toggleStyle(.switch).tint(Theme.accent).labelsHidden() }
                 row(L.t("set.history"), L.t("set.history.sub")) { Toggle("", isOn: $history).toggleStyle(.switch).tint(Theme.accent).labelsHidden() }
                 row(L.t("set.login"), "") {

@@ -22,10 +22,10 @@ enum Prefs {
     static var llmModel: String { d.string(forKey: "llmModel") ?? "" }
     static var autoUpdate: Bool { d.object(forKey: "autoUpdate") as? Bool ?? true }
 
-    // Raccourcis : code de touche virtuelle + modificateurs Carbon. Défauts : ⌥T et ⌥⇧T.
+    // Raccourcis : code de touche virtuelle + modificateurs Carbon. Défauts : ⌥T, ⌥⇧T et ⌥S (zone d'écran).
     static func hotkey(_ n: Int) -> (code: UInt32, mods: UInt32) {
-        let dc = n == 1 ? UInt32(kVK_ANSI_T) : UInt32(kVK_ANSI_T)
-        let dm = n == 1 ? UInt32(optionKey) : UInt32(optionKey | shiftKey)
+        let dc = UInt32(n == 3 ? kVK_ANSI_S : kVK_ANSI_T)
+        let dm = n == 2 ? UInt32(optionKey | shiftKey) : UInt32(optionKey)
         let c = d.object(forKey: "hk\(n)Code") as? Int, m = d.object(forKey: "hk\(n)Mods") as? Int
         return (c.map(UInt32.init) ?? dc, m.map(UInt32.init) ?? dm)
     }
