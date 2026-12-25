@@ -48,14 +48,15 @@ It is off by default. When on, it keeps the last 300 translations in an unencryp
 | DeepL | Sent to DeepL | Internet and an API key |
 | Local model | Sent to the server address you enter | An OpenAI-compatible server (Ollama, for instance) and the model name |
 
-Mind the fallback: with the Apple engine, if the language pair isn't installed or the language isn't recognized, the text goes to Google. The bubble then shows "Google". To stay offline, install your language pairs from settings ("Offline languages").
+With the Apple engine, translating on your Mac sometimes isn't possible: the language pair isn't installed, the language isn't recognized, or the source and target are the same language. mPARLE then asks before sending the text to Google, both in the bubble and in Quick input. "Send to Google" applies to that one time. "Always" stops the question, and you can bring it back by turning off "Send to Google without asking" in settings. Closing the bubble sends nothing. Choosing Google as an engine in settings counts as your agreement. To stay offline, install your language pairs ("Offline languages").
 
-Without a DeepL key, "Best quality" uses Google and says so. The key is stored in the Keychain. A key ending in `:fx` goes to DeepL's free service.
+If DeepL is the "quality" engine and no key is entered, "Best quality" uses Google without asking and says so in the bubble. The key is stored in the Keychain. A key ending in `:fx` goes to DeepL's free service.
 
 ## Settings
 
 - Default target language and alternate language.
 - Fast engine (Apple or Google) and "quality" engine (DeepL, Google or local model).
+- Send to Google without asking, when local translation isn't possible (off by default).
 - Shortcuts: click one, then type the combination, with at least one of ⌘, ⌥, ⌃ or ⇧. Esc cancels.
 - Replace button, history, open at login, appearance (system, light, dark).
 - Accessibility permission status and offline language downloads.

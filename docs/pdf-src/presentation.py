@@ -45,7 +45,7 @@ d.add(title(("En bref", "At a glance"), ("Fiche technique", "Facts and limits"))
              (["Traduction", "20 langues"], ["Translation", "20 languages"]),
              (["Autorisations", "Accessibilité ; enregistrement de l'écran pour <kbd>⌥S</kbd>"], ["Permissions", "Accessibility; Screen Recording for <kbd>⌥S</kbd>"])]) +
       h3(("À savoir", "Good to know")) +
-      bullets([("Le moteur Apple travaille hors ligne une fois la paire de langues installée. Sinon, mPARLE passe par Google.", "The Apple engine works offline once the language pair is installed. Otherwise mPARLE uses Google."),
+      bullets([("Le moteur Apple travaille hors ligne une fois la paire de langues installée. Sinon, mPARLE demande avant de passer par Google.", "The Apple engine works offline once the language pair is installed. Otherwise mPARLE asks before using Google."),
                ("Google et DeepL reçoivent le texte à traduire.", "Google and DeepL receive the text to translate."),
                ("L'historique est désactivé par défaut et reste sur le Mac.", "History is off by default and stays on your Mac.")]),
       ("En bref", "At a glance"))

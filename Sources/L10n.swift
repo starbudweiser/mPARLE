@@ -32,7 +32,7 @@ enum L {
         "quick.placeholder": "Écrivez ou collez un texte à traduire", "quick.swap": "Inverser",
         "set.title": "Réglages de mPARLE", "set.target": "Langue cible par défaut", "set.target.sub": "Langue dans laquelle traduire la sélection",
         "set.alt": "Langue alternative", "set.alt.sub": "Utilisée quand le texte est déjà dans la langue cible",
-        "set.fast": "Moteur rapide", "set.fast.sub": "Apple local d'abord ; en ligne si la langue n'est pas installée",
+        "set.fast": "Moteur rapide", "set.fast.sub": "Apple local d'abord ; Google seulement avec votre accord",
         "set.quality": "Moteur « qualité »", "set.quality.sub": "Bouton « Meilleure qualité » de la bulle",
         "set.deeplkey": "Clé API DeepL gratuite", "set.deeplkey.sub": "Conservée dans le Trousseau (500 000 caractères par mois gratuits)",
         "set.llm.url": "Serveur de modèle local", "set.llm.model": "Modèle",
@@ -62,6 +62,8 @@ enum L {
         "upd.available": "Version %@ disponible", "upd.checking": "Recherche…", "upd.uptodate": "À jour", "upd.install": "Installer",
         "upd.downloading": "Téléchargement…", "upd.err.none": "Aucune version trouvée.", "upd.err.download": "Téléchargement impossible.",
         "upd.err.signature": "Signature invalide.", "upd.err.version": "Version inattendue.",
+        "consent.text": "Traduction locale impossible pour cette langue.\nEnvoyer le texte à Google ?", "consent.send": "Envoyer à Google", "consent.always": "Toujours",
+        "set.googleok": "Envoyer à Google sans demander", "set.googleok.sub": "Quand la traduction locale est impossible",
     ]
 
     private static let en: [String: String] = [
@@ -77,7 +79,7 @@ enum L {
         "quick.placeholder": "Type or paste text to translate", "quick.swap": "Swap",
         "set.title": "mPARLE settings", "set.target": "Default target language", "set.target.sub": "Language to translate the selection into",
         "set.alt": "Alternate language", "set.alt.sub": "Used when the text is already in the target language",
-        "set.fast": "Fast engine", "set.fast.sub": "Local Apple first; online if the language isn't installed",
+        "set.fast": "Fast engine", "set.fast.sub": "Local Apple first; Google only if you agree",
         "set.quality": "“Quality” engine", "set.quality.sub": "The bubble's “Best quality” button",
         "set.deeplkey": "Free DeepL API key", "set.deeplkey.sub": "Stored in the Keychain (500,000 free characters a month)",
         "set.llm.url": "Local model server", "set.llm.model": "Model",
@@ -107,6 +109,8 @@ enum L {
         "upd.available": "Version %@ available", "upd.checking": "Checking…", "upd.uptodate": "Up to date", "upd.install": "Install",
         "upd.downloading": "Downloading…", "upd.err.none": "No release found.", "upd.err.download": "Download failed.",
         "upd.err.signature": "Invalid signature.", "upd.err.version": "Unexpected version.",
+        "consent.text": "Local translation isn't possible for this language.\nSend the text to Google?", "consent.send": "Send to Google", "consent.always": "Always",
+        "set.googleok": "Send to Google without asking", "set.googleok.sub": "When local translation isn't possible",
     ]
 
     private static let es: [String: String] = [
@@ -122,7 +126,7 @@ enum L {
         "quick.placeholder": "Escribe o pega un texto para traducir", "quick.swap": "Invertir",
         "set.title": "Ajustes de mPARLE", "set.target": "Idioma de destino por defecto", "set.target.sub": "Idioma al que traducir la selección",
         "set.alt": "Idioma alternativo", "set.alt.sub": "Se usa cuando el texto ya está en el idioma de destino",
-        "set.fast": "Motor rápido", "set.fast.sub": "Apple local primero; en línea si el idioma no está instalado",
+        "set.fast": "Motor rápido", "set.fast.sub": "Apple local primero; Google solo con tu permiso",
         "set.quality": "Motor «calidad»", "set.quality.sub": "Botón «Mejor calidad» de la burbuja",
         "set.deeplkey": "Clave API DeepL gratuita", "set.deeplkey.sub": "Guardada en el Llavero (500 000 caracteres gratis al mes)",
         "set.llm.url": "Servidor de modelo local", "set.llm.model": "Modelo",
@@ -152,6 +156,8 @@ enum L {
         "upd.available": "Versión %@ disponible", "upd.checking": "Buscando…", "upd.uptodate": "Al día", "upd.install": "Instalar",
         "upd.downloading": "Descargando…", "upd.err.none": "No se encontró ninguna versión.", "upd.err.download": "Descarga imposible.",
         "upd.err.signature": "Firma no válida.", "upd.err.version": "Versión inesperada.",
+        "consent.text": "No es posible traducir este idioma en local.\n¿Enviar el texto a Google?", "consent.send": "Enviar a Google", "consent.always": "Siempre",
+        "set.googleok": "Enviar a Google sin preguntar", "set.googleok.sub": "Cuando no se puede traducir en local",
     ]
 
     private static let it: [String: String] = [
@@ -167,7 +173,7 @@ enum L {
         "quick.placeholder": "Scrivi o incolla un testo da tradurre", "quick.swap": "Inverti",
         "set.title": "Impostazioni di mPARLE", "set.target": "Lingua di destinazione predefinita", "set.target.sub": "Lingua in cui tradurre la selezione",
         "set.alt": "Lingua alternativa", "set.alt.sub": "Usata quando il testo è già nella lingua di destinazione",
-        "set.fast": "Motore veloce", "set.fast.sub": "Prima Apple locale; online se la lingua non è installata",
+        "set.fast": "Motore veloce", "set.fast.sub": "Prima Apple locale; Google solo con il tuo consenso",
         "set.quality": "Motore «qualità»", "set.quality.sub": "Pulsante «Migliore qualità» della bolla",
         "set.deeplkey": "Chiave API DeepL gratuita", "set.deeplkey.sub": "Salvata nel Portachiavi (500.000 caratteri gratuiti al mese)",
         "set.llm.url": "Server del modello locale", "set.llm.model": "Modello",
@@ -197,5 +203,7 @@ enum L {
         "upd.available": "Versione %@ disponibile", "upd.checking": "Ricerca…", "upd.uptodate": "Aggiornato", "upd.install": "Installa",
         "upd.downloading": "Download…", "upd.err.none": "Nessuna versione trovata.", "upd.err.download": "Download impossibile.",
         "upd.err.signature": "Firma non valida.", "upd.err.version": "Versione inattesa.",
+        "consent.text": "Traduzione locale impossibile per questa lingua.\nInviare il testo a Google?", "consent.send": "Invia a Google", "consent.always": "Sempre",
+        "set.googleok": "Invia a Google senza chiedere", "set.googleok.sub": "Quando la traduzione locale non è possibile",
     ]
 }

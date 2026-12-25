@@ -94,10 +94,10 @@ d.add(title(("Moteurs", "Engines"), ("Quatre moteurs", "Four engines")) +
              (["Google", "Envoyé à Google", "Internet, sans clé"], ["Google", "Sent to Google", "Internet, no key"]),
              (["DeepL", "Envoyé à DeepL", "Internet et une clé API"], ["DeepL", "Sent to DeepL", "Internet and an API key"]),
              (["Modèle local", "Envoyé à l'adresse du serveur saisie", "Un serveur compatible OpenAI, comme Ollama, et le nom du modèle"], ["Local model", "Sent to the server address you enter", "An OpenAI-compatible server such as Ollama, and the model name"])]) +
-      note(("<b>Repli vers Google.</b> Avec le moteur Apple, si la paire de langues n'est pas installée ou si la langue n'est pas reconnue, le texte part chez Google. La bulle affiche alors « Google ». Pour rester hors ligne, installez d'abord vos paires de langues.",
-            "<b>Fallback to Google.</b> With the Apple engine, if the language pair isn't installed or the language isn't recognized, the text goes to Google. The bubble then shows “Google”. To stay offline, install your language pairs first.")) +
-      text("Sans clé DeepL, le bouton « Meilleure qualité » utilise aussi Google et l'indique. La clé est conservée dans le Trousseau. Une clé terminée par <code>:fx</code> est envoyée au service gratuit de DeepL.",
-           "Without a DeepL key, the “Best quality” button also uses Google and says so. The key is stored in the Keychain. A key ending in <code>:fx</code> goes to DeepL's free service."),
+      note(("<b>Accord avant Google.</b> Avec le moteur Apple, si la traduction sur le Mac est impossible (paire non installée, langue non reconnue, même langue en entrée et en sortie), mPARLE demande avant d'envoyer le texte à Google. « Envoyer à Google » vaut pour cette fois, « Toujours » supprime la question (réversible dans les réglages). Fermer la bulle n'envoie rien.",
+            "<b>Your agreement before Google.</b> With the Apple engine, if translating on your Mac isn't possible (pair not installed, language not recognized, same source and target language), mPARLE asks before sending the text to Google. “Send to Google” applies once, “Always” stops the question (you can undo this in settings). Closing the bubble sends nothing.")) +
+      text("Choisir Google comme moteur vaut accord. Avec DeepL sans clé, le bouton « Meilleure qualité » utilise Google sans demander et l'indique. La clé est conservée dans le Trousseau. Une clé terminée par <code>:fx</code> est envoyée au service gratuit de DeepL.",
+           "Choosing Google as an engine counts as your agreement. With DeepL and no key, the “Best quality” button uses Google without asking and says so. The key is stored in the Keychain. A key ending in <code>:fx</code> goes to DeepL's free service."),
       ("Moteurs", "Engines"))
 
 # 5 -------------------------------------------------------------------------------------------------------------------------------

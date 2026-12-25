@@ -7,6 +7,7 @@
 - Translate a screen area (⌥S, also in the menu): draw a rectangle around text you can't select. Apple Vision reads it on your Mac and the translation appears in the same bubble. Requires the Screen Recording permission.
 - Quick input window (⌥⇧T), macOS Services entry, optional history.
 - Engines: Apple Translation (local, offline, default), Google, DeepL (free API key), or a local model (OpenAI-compatible server such as Ollama).
+- When Apple can't translate a text on your Mac, mPARLE asks before sending it to Google.
 - 4 interface languages (fr, en, es, it), light and dark, automatic updates. Requires macOS 26.
 
 ## Screenshots

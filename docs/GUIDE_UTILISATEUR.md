@@ -48,14 +48,15 @@ Il est désactivé par défaut. Une fois activé, il garde les 300 dernières tr
 | DeepL | Envoyé à DeepL | Internet et une clé API |
 | Modèle local | Envoyé à l'adresse du serveur saisie | Un serveur compatible OpenAI (Ollama par exemple) et le nom du modèle |
 
-Attention au repli : avec le moteur Apple, si la paire de langues n'est pas installée ou si la langue n'est pas reconnue, le texte part chez Google. La bulle affiche alors « Google ». Pour rester hors ligne, installez vos paires de langues depuis les réglages (« Langues hors ligne »).
+Avec le moteur Apple, il arrive que la traduction sur le Mac soit impossible : paire de langues non installée, langue non reconnue, ou même langue en entrée et en sortie. mPARLE demande alors avant d'envoyer le texte à Google, dans la bulle comme dans la saisie rapide. « Envoyer à Google » vaut pour cette fois seulement. « Toujours » supprime la question, et vous pouvez la rétablir en désactivant « Envoyer à Google sans demander » dans les réglages. Fermer la bulle n'envoie rien. Choisir Google comme moteur dans les réglages vaut accord. Pour rester hors ligne, installez vos paires de langues (« Langues hors ligne »).
 
-Sans clé DeepL, « Meilleure qualité » utilise Google et l'indique. La clé est conservée dans le Trousseau. Une clé terminée par `:fx` est envoyée au service gratuit de DeepL.
+Si DeepL est le moteur « qualité » et qu'aucune clé n'est saisie, « Meilleure qualité » utilise Google sans poser la question et l'indique dans la bulle. La clé est conservée dans le Trousseau. Une clé terminée par `:fx` est envoyée au service gratuit de DeepL.
 
 ## Réglages
 
 - Langue cible par défaut et langue alternative.
 - Moteur rapide (Apple ou Google) et moteur « qualité » (DeepL, Google ou modèle local).
+- Envoyer à Google sans demander, quand la traduction locale est impossible (désactivé par défaut).
 - Raccourcis : cliquez sur un raccourci puis tapez la combinaison, avec au moins une touche ⌘, ⌥, ⌃ ou ⇧. Échap annule.
 - Bouton Remplacer, historique, ouverture à la connexion, apparence (système, clair, sombre).
 - État de l'autorisation d'accessibilité et téléchargement des langues hors ligne.

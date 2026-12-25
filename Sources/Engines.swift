@@ -35,10 +35,11 @@ struct TranslationOutput {
 }
 
 enum EngineError: LocalizedError {
-    case notInstalled, noKey, badResponse, noLLM, http(Int)
+    case notInstalled, needsConsent, noKey, badResponse, noLLM, http(Int)
     var errorDescription: String? {
         switch self {
         case .notInstalled: return L.t("err.notInstalled")
+        case .needsConsent: return L.t("consent.text")
         case .noKey: return L.t("err.noKey")
         case .badResponse: return L.t("err.badResponse")
         case .noLLM: return L.t("err.noLLM")
@@ -48,13 +49,19 @@ enum EngineError: LocalizedError {
 }
 
 enum Translator {
-    /// Traduit avec le moteur demandé ; en cas d'échec d'Apple (langue absente) ou de clé DeepL manquante, repli sur Google.
-    static func run(_ text: String, from: String?, to: String, engine: Engine) async throws -> TranslationOutput {
+    /// Traduit avec le moteur demandé. Clé DeepL manquante : repli sur Google (service en ligne choisi, signalé dans la bulle).
+    /// Moteur Apple incapable (langue absente ou non reconnue) : rien ne part sans accord, `needsConsent` est levée
+    /// tant que l'utilisateur n'a pas accepté cette fois (`allowGoogle`) ou pour toujours (réglage).
+    static func run(_ text: String, from: String?, to: String, engine: Engine, allowGoogle: Bool = false) async throws -> TranslationOutput {
         let t0 = Date()
         func ms() -> Int { Int(Date().timeIntervalSince(t0) * 1000) }
         var note: String?
         var eng = engine
-        if eng == .apple, from == nil || from == to { eng = .google }
+        func fallbackFromApple() throws {
+            guard allowGoogle || Prefs.googleOK else { throw EngineError.needsConsent }
+            eng = .google
+        }
+        if eng == .apple, from == nil || from == to { try fallbackFromApple() }
         for _ in 0..<2 {
             do {
                 switch eng {
@@ -72,7 +79,7 @@ enum Translator {
                     return .init(text: r, source: from, engine: .llm, ms: ms(), note: note)
                 }
             } catch EngineError.noKey where eng == .deepl { note = L.t("err.noKey"); eng = .google }
-            catch EngineError.notInstalled where eng == .apple { eng = .google }
+            catch EngineError.notInstalled where eng == .apple { try fallbackFromApple() }
         }
         throw EngineError.badResponse
     }

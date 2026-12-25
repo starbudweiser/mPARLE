@@ -5,7 +5,7 @@ import AVFoundation
 
 @MainActor
 final class BubbleModel: ObservableObject {
-    enum State { case loading, done, error(String) }
+    enum State { case loading, consent, done, error(String) }
     @Published var state: State = .loading
     @Published var original = ""
     @Published var result = ""
@@ -17,6 +17,7 @@ final class BubbleModel: ObservableObject {
     @Published var copied = false
     @Published var usedQuality = false
     var editable: Bool?
+    private var requested: Engine = .apple   // moteur demandé, pas celui du repli
     var onClose: () -> Void = {}
     private var task: Task<Void, Never>?
     private let synth = AVSpeechSynthesizer()
@@ -27,18 +28,25 @@ final class BubbleModel: ObservableObject {
         target = Langs.destination(for: source)
         translate(engine: Prefs.fast)
     }
-    func translate(engine e: Engine) {
+    func translate(engine e: Engine, allowGoogle: Bool = false) {
+        requested = e
         task?.cancel(); state = .loading; copied = false; note = nil
         usedQuality = e == Prefs.quality && e != Prefs.fast
         let text = original, from = source, to = target
         task = Task {
             do {
-                let r = try await Translator.run(text, from: from, to: to, engine: e)
+                let r = try await Translator.run(text, from: from, to: to, engine: e, allowGoogle: allowGoogle)
                 if Task.isCancelled { return }
                 result = r.text; source = r.source ?? from; engine = r.engine; ms = r.ms; note = r.note; state = .done
                 HistoryStore.shared.add(.init(src: text, dst: r.text, from: source, to: to, engine: r.engine.name))
+            } catch EngineError.needsConsent { if !Task.isCancelled { state = .consent }
             } catch { if !Task.isCancelled { state = .error(L.t("err.fail", error.localizedDescription)) } }
         }
+    }
+    func retarget(_ code: String) { target = code; translate(engine: requested) }
+    func sendToGoogle(always: Bool) {
+        if always { Prefs.d.set(true, forKey: "googleOK") }
+        translate(engine: requested, allowGoogle: true)
     }
     func copy() { NSPasteboard.general.clearContents(); NSPasteboard.general.setString(result, forType: .string); copied = true }
     func speak() {
@@ -58,7 +66,7 @@ struct BubbleView: View {
                 Pill(text: m.source.map { L.t("bubble.auto", Langs.name($0)) } ?? "Auto", green: true)
                 Image(systemName: "arrow.right").font(.system(size: 10, weight: .bold)).foregroundStyle(Theme.muted)
                 Menu {
-                    ForEach(Langs.all, id: \.self) { c in Button(Langs.name(c)) { m.target = c; m.translate(engine: m.engine) } }
+                    ForEach(Langs.all, id: \.self) { c in Button(Langs.name(c)) { m.retarget(c) } }
                 } label: { Pill(text: Langs.name(m.target)) }.menuStyle(.borderlessButton).menuIndicator(.hidden).fixedSize()
                 Spacer()
                 if case .done = m.state { Text("\(m.engine.name) · \(String(format: "%.1f", Double(m.ms) / 1000)) s").font(.system(size: 11)).foregroundStyle(Theme.muted) }
@@ -67,22 +75,44 @@ struct BubbleView: View {
             }
             switch m.state {
             case .loading: HStack(spacing: 8) { ProgressView().controlSize(.small); Text(L.t("bubble.translating")).foregroundStyle(Theme.muted) }.font(.system(size: 13))
+            case .consent: ConsentView { m.sendToGoogle(always: $0) }
             case .error(let e): Text(e).font(.system(size: 13)).foregroundStyle(Theme.accentText)
             case .done:
                 ScrollView { Text(m.result).font(.system(size: 15)).lineSpacing(3).frame(maxWidth: .infinity, alignment: .leading) }
                     .frame(maxHeight: 220).fixedSize(horizontal: false, vertical: true)
                 if let n = m.note { Text(n).font(.system(size: 11)).foregroundStyle(Theme.muted) }
-                HStack(spacing: 6) {
-                    if Prefs.replace, m.editable != false { Button(L.t("bubble.replace")) { m.replace() }.buttonStyle(RoundButton(primary: true)) }
-                    Button(m.copied ? L.t("bubble.copied") : L.t("bubble.copy")) { m.copy() }.buttonStyle(RoundButton(primary: !(Prefs.replace && m.editable != false)))
-                    Button(L.t("bubble.speak")) { m.speak() }.buttonStyle(RoundButton())
-                    if Prefs.quality != m.engine { Button(L.t("bubble.quality")) { m.translate(engine: Prefs.quality) }.buttonStyle(RoundButton()) }
+                // Une seule rangée quand elle tient, sinon « Meilleure qualité » passe dessous (français, italien…).
+                ViewThatFits(in: .horizontal) {
+                    HStack(spacing: 6) { mainButtons; qualityButton }
+                    VStack(alignment: .leading, spacing: 6) { HStack(spacing: 6) { mainButtons }; qualityButton }
                 }
             }
         }
         .padding(14).frame(width: 360)
         .background(Theme.card, in: RoundedRectangle(cornerRadius: 22, style: .continuous))
         .foregroundStyle(Theme.text)
+    }
+    @ViewBuilder private var mainButtons: some View {
+        if Prefs.replace, m.editable != false { Button(L.t("bubble.replace")) { m.replace() }.buttonStyle(RoundButton(primary: true)) }
+        Button(m.copied ? L.t("bubble.copied") : L.t("bubble.copy")) { m.copy() }.buttonStyle(RoundButton(primary: !(Prefs.replace && m.editable != false)))
+        Button(L.t("bubble.speak")) { m.speak() }.buttonStyle(RoundButton())
+    }
+    @ViewBuilder private var qualityButton: some View {
+        if Prefs.quality != m.engine { Button(L.t("bubble.quality")) { m.translate(engine: Prefs.quality) }.buttonStyle(RoundButton()) }
+    }
+}
+
+/// Demande d'accord avant d'envoyer le texte à Google (bulle et saisie rapide). `send(true)` : toujours.
+struct ConsentView: View {
+    let send: (Bool) -> Void
+    var body: some View {
+        VStack(alignment: .leading, spacing: 10) {
+            Text(L.t("consent.text")).font(.system(size: 13)).lineSpacing(2).fixedSize(horizontal: false, vertical: true)
+            HStack(spacing: 6) {
+                Button(L.t("consent.send")) { send(false) }.buttonStyle(RoundButton(primary: true))
+                Button(L.t("consent.always")) { send(true) }.buttonStyle(RoundButton())
+            }
+        }.frame(maxWidth: .infinity, alignment: .leading)
     }
 }
 

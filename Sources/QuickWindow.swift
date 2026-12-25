@@ -9,26 +9,33 @@ final class QuickModel: ObservableObject {
     @Published var source = "auto"      // "auto" ou code
     @Published var target = Prefs.target { didSet { schedule() } }
     @Published var info = ""
+    @Published var needsConsent = false
     private var task: Task<Void, Never>?
     init() { if let t = ProcessInfo.processInfo.environment["MPARLE_DEMO_TEXT"] { input = t; schedule() } }
-    func schedule() {
+    func sendToGoogle(always: Bool) {
+        if always { Prefs.d.set(true, forKey: "googleOK") }
+        schedule(allowGoogle: true)
+    }
+    /// `allowGoogle` ne vaut que pour cet appel (bouton) : la frappe suivante redemande, rien ne part sans accord.
+    func schedule(allowGoogle: Bool = false) {
         task?.cancel()
         let text = input.trimmingCharacters(in: .whitespacesAndNewlines)
-        guard !text.isEmpty else { output = ""; info = ""; return }
+        guard !text.isEmpty else { output = ""; info = ""; needsConsent = false; return }
         task = Task {
-            try? await Task.sleep(nanoseconds: 350_000_000)
+            if !allowGoogle { try? await Task.sleep(nanoseconds: 350_000_000) }
             if Task.isCancelled { return }
             let from = source == "auto" ? Langs.detect(text) : source
             let to = source == "auto" && from == target ? Prefs.alt : target
             do {
-                let r = try await Translator.run(text, from: from, to: to, engine: Prefs.fast)
+                let r = try await Translator.run(text, from: from, to: to, engine: Prefs.fast, allowGoogle: allowGoogle)
                 if Task.isCancelled { return }
-                output = r.text; info = r.engine.name
+                output = r.text; info = r.engine.name; needsConsent = false
                 HistoryStore.shared.add(.init(src: text, dst: r.text, from: r.source, to: to, engine: r.engine.name))
-            } catch { if !Task.isCancelled { output = L.t("err.fail", error.localizedDescription); info = "" } }
+            } catch EngineError.needsConsent { if !Task.isCancelled { output = ""; info = ""; needsConsent = true }
+            } catch { if !Task.isCancelled { output = L.t("err.fail", error.localizedDescription); info = ""; needsConsent = false } }
         }
     }
-    func swap() { if source != "auto" { let s = source; source = target; target = s }; input = output; }
+    func swap() { if source != "auto" { let s = source; source = target; target = s }; if !output.isEmpty { input = output } }
 }
 
 struct QuickView: View {
@@ -51,6 +58,7 @@ struct QuickView: View {
                 }
                 box(title: L.t("quick.result", m.info)) {
                     VStack(alignment: .leading) {
+                        if m.needsConsent { ConsentView { m.sendToGoogle(always: $0) } }
                         ScrollView { Text(m.output).font(.system(size: 15)).textSelection(.enabled).frame(maxWidth: .infinity, alignment: .leading) }
                         if !m.output.isEmpty { Button(L.t("bubble.copy")) { NSPasteboard.general.clearContents(); NSPasteboard.general.setString(m.output, forType: .string) }.buttonStyle(RoundButton()) }
                     }

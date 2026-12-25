@@ -15,6 +15,8 @@ enum Prefs {
     static var alt: String { d.string(forKey: "alt") ?? (target == "en" ? "fr" : "en") }
     static var fast: Engine { Engine(rawValue: d.string(forKey: "fast") ?? "apple") ?? .apple }
     static var quality: Engine { Engine(rawValue: d.string(forKey: "quality") ?? "deepl") ?? .deepl }
+    /// « Toujours » : envoyer à Google sans demander quand la traduction locale est impossible.
+    static var googleOK: Bool { d.bool(forKey: "googleOK") }
     static var replace: Bool { d.object(forKey: "replace") as? Bool ?? true }
     static var history: Bool { d.object(forKey: "history") as? Bool ?? false }
     static var theme: String { d.string(forKey: "theme") ?? "system" }

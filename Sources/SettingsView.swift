@@ -8,6 +8,7 @@ struct SettingsView: View {
     @AppStorage("alt") private var alt = Prefs.alt
     @AppStorage("fast") private var fast = "apple"
     @AppStorage("quality") private var quality = "deepl"
+    @AppStorage("googleOK") private var googleOK = false
     @AppStorage("replace") private var replace = true
     @AppStorage("history") private var history = false
     @AppStorage("theme") private var theme = "system"
@@ -30,6 +31,7 @@ struct SettingsView: View {
                 row(L.t("set.target"), L.t("set.target.sub")) { langPicker($target) }
                 row(L.t("set.alt"), L.t("set.alt.sub")) { langPicker($alt) }
                 row(L.t("set.fast"), L.t("set.fast.sub")) { enginePicker($fast, [.apple, .google]) }
+                row(L.t("set.googleok"), L.t("set.googleok.sub")) { Toggle("", isOn: $googleOK).toggleStyle(.switch).tint(Theme.accent).labelsHidden() }
                 row(L.t("set.quality"), L.t("set.quality.sub")) { enginePicker($quality, [.deepl, .google, .llm]) }
                 if quality == "deepl" {
                     row(L.t("set.deeplkey"), L.t("set.deeplkey.sub")) {
