@@ -76,7 +76,6 @@ final class AppDelegate: NSObject, NSApplicationDelegate {
 
     // Menu sous l'icône (jamais statusItem.menu)
     @objc private func openMenu() {
-        guard let b = item.button else { return }
         let m = NSMenu()
         func add(_ t: String, _ sel: Selector, key: String = "") { let i = NSMenuItem(title: t, action: sel, keyEquivalent: key); i.target = self; m.addItem(i) }
         let h1 = Prefs.hotkey(1), h2 = Prefs.hotkey(2), h3 = Prefs.hotkey(3)
@@ -89,7 +88,7 @@ final class AppDelegate: NSObject, NSApplicationDelegate {
         add(L.t("menu.about"), #selector(showAbout))
         m.addItem(.separator())
         add(L.t("menu.quit"), #selector(quit), key: "q")
-        m.popUp(positioning: nil, at: NSPoint(x: 0, y: b.isFlipped ? b.bounds.maxY + 4 : -4), in: b)
+        item.socleShow(m)
     }
 
     @objc func translateSelection() {
