@@ -15,13 +15,13 @@ d.add(title(("Démarrer", "Start"), ("Première traduction", "First translation"
               "Download the zip from the project's GitHub releases, unzip it and move mPARLE to the Applications folder."),
              ("Ouvrez l'appli. Une icône en forme de bulle apparaît dans la barre de menus. Un clic ouvre le menu.",
               "Open the app. A speech bubble icon appears in the menu bar. Click it to open the menu."),
-             ("Accordez l'autorisation d'accessibilité demandée au lancement.",
-              "Grant the Accessibility permission requested at launch."),
+             ("Au lancement, autorisez le contrôle du Mac en suivant les étapes affichées.",
+              "At launch, allow control of the Mac by following the steps on screen."),
              ("Sélectionnez du texte dans n'importe quelle appli et tapez <kbd>⌥T</kbd>. La traduction s'affiche près du curseur.",
               "Select text in any app and press <kbd>⌥T</kbd>. The translation appears next to the cursor.")]) +
       h3(("Les autorisations", "Permissions")) +
       table((["Autorisation", "À quoi elle sert"], ["Permission", "What it is for"]),
-            [(["Accessibilité", "Lire la sélection et coller la traduction"], ["Accessibility", "Read the selection and paste the translation"]),
+            [(["Contrôle du Mac", "Lire la sélection et coller la traduction"], ["Control of the Mac", "Read the selection and paste the translation"]),
              (["Enregistrement de l'écran", "Seulement pour la zone d'écran (<kbd>⌥S</kbd>). Relancez l'appli après l'avoir accordée."], ["Screen Recording", "Only for screen areas (<kbd>⌥S</kbd>). Relaunch the app after granting it."])]) +
       note(("mPARLE demande macOS 26 sur un Mac Apple Silicon. L'interface suit la langue du système : français, anglais, espagnol ou italien.",
             "mPARLE requires macOS 26 on an Apple Silicon Mac. The interface follows the system language: French, English, Spanish or Italian.")),
@@ -47,8 +47,8 @@ d.add(title(("La bulle", "The bubble"), ("Sens, presse-papiers, Services", "Dire
       text("mPARLE détecte la langue du texte et traduit vers la langue cible. Si le texte est déjà dans la langue cible, il traduit vers la langue alternative.",
            "mPARLE detects the language of the text and translates into the target language. If the text is already in the target language, it uses the alternate language.") +
       h3(("Le presse-papiers", "The clipboard")) +
-      text("Certaines applis ne livrent pas leur sélection par l'accessibilité. mPARLE envoie alors <kbd>⌘C</kbd>, lit le texte, puis remet le presse-papiers dans son état d'avant. Le bouton Remplacer procède de même avec <kbd>⌘V</kbd>.",
-           "Some apps don't expose their selection through Accessibility. mPARLE then sends <kbd>⌘C</kbd>, reads the text and puts your clipboard back as it was. The Replace button works the same way with <kbd>⌘V</kbd>.") +
+      text("Certaines applis ne livrent pas leur sélection directement. mPARLE envoie alors <kbd>⌘C</kbd>, lit le texte, puis remet le presse-papiers dans son état d'avant. Le bouton Remplacer procède de même avec <kbd>⌘V</kbd>.",
+           "Some apps don't expose their selection directly. mPARLE then sends <kbd>⌘C</kbd>, reads the text and puts your clipboard back as it was. The Replace button works the same way with <kbd>⌘V</kbd>.") +
       h3(("Le menu Services", "The Services menu")) +
       text("Vous pouvez aussi sélectionner un texte et choisir <b>Traduire avec mPARLE</b> dans le menu Services de l'appli. La bulle ne propose alors pas Remplacer.",
            "You can also select text and choose <b>Translate with mPARLE</b> in the app's Services menu. The bubble then has no Replace button.") +
@@ -118,7 +118,7 @@ d.chapter("6", ("Dépannage", "Troubleshooting"))
 d.add(title(("Dépannage", "Troubleshooting"), ("Messages fréquents", "Common messages")) +
       table((["Message ou symptôme", "Que faire"], ["Message or symptom", "What to do"]),
             [(["Aucun texte sélectionné", "Sélectionnez à nouveau le texte, ou utilisez <kbd>⌥S</kbd>."], ["No text selected", "Select the text again, or use <kbd>⌥S</kbd>."]),
-             (["Autorisez mPARLE (accessibilité)", "Réglages Système › Confidentialité › Accessibilité."], ["Allow mPARLE (Accessibility)", "System Settings › Privacy › Accessibility."]),
+             (["mPARLE demande une autorisation", "Suivez les étapes affichées. Avant macOS 27.3 : Réglages Système › Confidentialité › Accessibilité."], ["mPARLE asks for a permission", "Follow the steps on screen. Before macOS 27.3: System Settings › Privacy › Accessibility."]),
              (["Autorisez mPARLE (écran)", "Autorisez l'enregistrement de l'écran, puis relancez l'appli."], ["Allow mPARLE (screen)", "Allow Screen Recording, then relaunch the app."]),
              (["Aucun texte lisible", "Retracez un rectangle plus net autour du texte."], ["No readable text", "Draw a tighter rectangle around the text."]),
              (["Serveur de modèle local injoignable", "Vérifiez que le serveur tourne, son adresse et le nom du modèle."], ["Local model server unreachable", "Check that the server is running, its address and the model name."]),

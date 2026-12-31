@@ -34,7 +34,8 @@ final class AppDelegate: NSObject, NSApplicationDelegate {
         HotKeys.shared.register(3, code: h3.code, mods: h3.mods) { [weak self] in self?.translateScreen() }
         Timer.scheduledTimer(withTimeInterval: 3600, repeats: true) { _ in Task { @MainActor in Updater.shared.tick() } }
         Task { @MainActor in Updater.shared.tick() }
-        if !Selection.trusted() { _ = Selection.trusted(prompt: true) }
+        SystemAccess.setUp(lang: { L.lang }, why: ["fr", "en", "es", "it"].map { L.tables[$0]?["access.why"] ?? "" })
+        if !Selection.trusted { SystemAccess.ask() }
         // Aide aux captures d'écran (variable d'environnement, sans effet en usage normal) : ouvre une fenêtre sans prendre le focus.
         if let shot = ProcessInfo.processInfo.environment["MPARLE_SHOT"] {
             switch shot {
@@ -93,7 +94,10 @@ final class AppDelegate: NSObject, NSApplicationDelegate {
 
     @objc func translateSelection() {
         Task { @MainActor in
-            guard Selection.trusted() else { BubbleController.shared.showMessage(L.t("bubble.needAX")); return }
+            guard Selection.trusted else {
+                if SystemAccess.byHand { SystemAccess.ask() } else { BubbleController.shared.showMessage(L.t("bubble.needAX")) }
+                return
+            }
             guard let g = await Selection.grab() else { BubbleController.shared.showMessage(L.t("bubble.nosel")); return }
             BubbleController.shared.show(text: g.text, editable: g.editable)
         }

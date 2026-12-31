@@ -5,8 +5,19 @@ mPARLE traduit le texte sélectionné dans n'importe quelle appli du Mac. L'appl
 ## Installation et autorisations
 
 1. Téléchargez le zip depuis les [releases GitHub](https://github.com/starbudweiser/mPARLE/releases), décompressez-le et placez mPARLE dans Applications.
-2. Ouvrez l'appli et accordez l'autorisation d'accessibilité demandée. Elle sert à lire la sélection et à coller la traduction.
+2. Ouvrez l'appli et donnez l'autorisation de contrôler le Mac (voir ci-dessous). Elle sert à lire la sélection et à coller la traduction.
 3. Pour la zone d'écran, accordez aussi l'enregistrement de l'écran à la première utilisation, puis relancez l'appli.
+
+### Autoriser le contrôle du Mac
+
+Avec macOS 27.3 ou plus récent, un petit panneau affiche les étapes. Cliquez sur « Ouvrir Réglages Système » : le volet « Ignorer les protections du système et des apps » s'ouvre et le panneau reste à côté.
+
+1. Cliquez sur +, puis sur mPARLE sous « Demande récente ».
+2. Choisissez « Ignorer les protections système ». « Choisir des apps » ne suffit pas : mPARLE lit la sélection dans n'importe quelle appli.
+3. Validez chaque avertissement rouge, puis cliquez sur « Permettre d'ignorer les protections du système et des apps ».
+4. Entrez votre mot de passe si macOS le demande.
+
+Avant macOS 27.3, activez mPARLE dans Réglages Système > Confidentialité et sécurité > Accessibilité. Une autorisation donnée avant la mise à jour vers macOS 27.3 reste valable.
 
 ## Traduire une sélection
 
@@ -23,7 +34,7 @@ Choisir une autre langue cible dans la bulle relance la traduction. La croix, É
 
 Si le texte est déjà dans la langue cible, mPARLE traduit vers la langue alternative.
 
-Quand une appli ne donne pas sa sélection par l'accessibilité, mPARLE envoie ⌘C, lit le texte, puis remet le presse-papiers comme avant. Remplacer fait de même avec ⌘V.
+Quand une appli ne donne pas sa sélection directement, mPARLE envoie ⌘C, lit le texte, puis remet le presse-papiers comme avant. Remplacer fait de même avec ⌘V.
 
 Le menu Services des applis propose aussi « Traduire avec mPARLE ». La bulle n'a alors pas de bouton Remplacer.
 
@@ -59,7 +70,7 @@ Si DeepL est le moteur « qualité » et qu'aucune clé n'est saisie, « Meilleu
 - Envoyer à Google sans demander, quand la traduction locale est impossible (désactivé par défaut).
 - Raccourcis : cliquez sur un raccourci puis tapez la combinaison, avec au moins une touche ⌘, ⌥, ⌃ ou ⇧. Échap annule.
 - Bouton Remplacer, historique, ouverture à la connexion, apparence (système, clair, sombre).
-- État de l'autorisation d'accessibilité et téléchargement des langues hors ligne.
+- État de l'autorisation de contrôler le Mac et téléchargement des langues hors ligne.
 - Mises à jour : recherche quotidienne sur GitHub. Avec l'option activée, la nouvelle version est installée après vérification de sa signature, puis l'appli redémarre.
 
 ## Dépannage
@@ -67,7 +78,7 @@ Si DeepL est le moteur « qualité » et qu'aucune clé n'est saisie, « Meilleu
 | Message ou symptôme | Que faire |
 | --- | --- |
 | Aucun texte sélectionné | Sélectionnez à nouveau, ou utilisez ⌥S |
-| Autorisation d'accessibilité demandée | Réglages Système › Confidentialité › Accessibilité |
+| Autorisation demandée | Voir « Autoriser le contrôle du Mac » |
 | Autorisation d'enregistrement de l'écran demandée | Accordez-la, puis relancez mPARLE |
 | Aucun texte lisible | Retracez un rectangle plus net autour du texte |
 | Serveur de modèle local injoignable | Vérifiez que le serveur tourne, son adresse et le nom du modèle |

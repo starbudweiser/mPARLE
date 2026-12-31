@@ -17,7 +17,7 @@ struct SettingsView: View {
     @AppStorage("autoUpdate") private var autoUpdate = true
     @State private var deeplKey = Keychain.get("deepl") ?? ""
     @State private var login = SMAppService.mainApp.status == .enabled
-    @State private var trusted = Selection.trusted()
+    @State private var trusted = Selection.trusted
     @State private var packFrom = "en"
     @State private var packTo = Prefs.target
     @State private var packConfig: TranslationSession.Configuration?
@@ -59,7 +59,7 @@ struct SettingsView: View {
                 }
                 row(L.t("set.ax"), L.t("set.ax.sub")) {
                     if trusted { Pill(text: L.t("set.ax.ok"), green: true) }
-                    else { Button(L.t("set.ax.grant")) { _ = Selection.trusted(prompt: true); DispatchQueue.main.asyncAfter(deadline: .now() + 1) { trusted = Selection.trusted() } }.buttonStyle(RoundButton(primary: true)) }
+                    else { Button(L.t("set.ax.grant")) { SystemAccess.request() }.buttonStyle(RoundButton(primary: true)) }
                 }
                 VStack(alignment: .leading, spacing: 8) {
                     Text(L.t("set.packs")).font(.system(size: 14, weight: .semibold))
@@ -83,7 +83,8 @@ struct SettingsView: View {
             }.padding(16)
         }
         .frame(minWidth: 560, minHeight: 600).background(Theme.bg).foregroundStyle(Theme.text)
-        .onAppear { trusted = Selection.trusted(); HotKeys.shared.reload() }
+        .onAppear { trusted = Selection.trusted; HotKeys.shared.reload() }
+        .onReceive(Timer.publish(every: 2, on: .main, in: .common).autoconnect()) { _ in trusted = Selection.trusted }
     }
 
     private var updateText: String {

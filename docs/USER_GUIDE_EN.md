@@ -5,8 +5,19 @@ mPARLE translates the selected text in any Mac app. It lives in the menu bar, be
 ## Installation and permissions
 
 1. Download the zip from the [GitHub releases](https://github.com/starbudweiser/mPARLE/releases), unzip it and move mPARLE to Applications.
-2. Open the app and grant the Accessibility permission it asks for. It is used to read the selection and paste the translation.
+2. Open the app and give it permission to control the Mac (see below). It is used to read the selection and paste the translation.
 3. For screen areas, also grant Screen Recording the first time, then relaunch the app.
+
+### Allow control of the Mac
+
+On macOS 27.3 or later, a small panel shows the steps. Click "Open System Settings": the "System & App Protection Override" pane opens and the panel stays beside it.
+
+1. Click +, then mPARLE under "Recently Requested".
+2. Choose "Override System Protections". "Choose Apps" is not enough: mPARLE reads the selection in any app.
+3. Accept each red warning, then click "Allow System & App Protection Override".
+4. Enter your password if macOS asks for it.
+
+Before macOS 27.3, turn mPARLE on in System Settings > Privacy & Security > Accessibility. A permission given before updating to macOS 27.3 stays valid.
 
 ## Translate a selection
 
@@ -23,7 +34,7 @@ Picking another target language in the bubble translates again. The cross, Esc o
 
 If the text is already in the target language, mPARLE translates into the alternate language.
 
-When an app doesn't expose its selection through Accessibility, mPARLE sends ⌘C, reads the text and puts your clipboard back as it was. Replace does the same with ⌘V.
+When an app doesn't expose its selection directly, mPARLE sends ⌘C, reads the text and puts your clipboard back as it was. Replace does the same with ⌘V.
 
 The Services menu of your apps also has "Translate with mPARLE". The bubble then has no Replace button.
 
@@ -59,7 +70,7 @@ If DeepL is the "quality" engine and no key is entered, "Best quality" uses Goog
 - Send to Google without asking, when local translation isn't possible (off by default).
 - Shortcuts: click one, then type the combination, with at least one of ⌘, ⌥, ⌃ or ⇧. Esc cancels.
 - Replace button, history, open at login, appearance (system, light, dark).
-- Accessibility permission status and offline language downloads.
+- Status of the permission to control the Mac, and offline language downloads.
 - Updates: a daily check on GitHub. With the option on, the new version is installed after its signature is verified, and the app restarts.
 
 ## Troubleshooting
@@ -67,7 +78,7 @@ If DeepL is the "quality" engine and no key is entered, "Best quality" uses Goog
 | Message or symptom | What to do |
 | --- | --- |
 | No text selected | Select it again, or use ⌥S |
-| Asked to allow Accessibility | System Settings › Privacy › Accessibility |
+| Permission requested | See "Allow control of the Mac" |
 | Asked to allow Screen Recording | Grant it, then relaunch mPARLE |
 | No readable text | Draw a tighter rectangle around the text |
 | Local model server unreachable | Check that the server is running, its address and the model name |

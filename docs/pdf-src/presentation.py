@@ -43,7 +43,7 @@ d.add(title(("En bref", "At a glance"), ("Fiche technique", "Facts and limits"))
              (["Présence", "Barre de menus"], ["Where it lives", "Menu bar"]),
              (["Interface", "français, anglais, espagnol, italien ; clair, sombre ou comme le système"], ["Interface", "French, English, Spanish, Italian; light, dark or follow the system"]),
              (["Traduction", "20 langues"], ["Translation", "20 languages"]),
-             (["Autorisations", "Accessibilité ; enregistrement de l'écran pour <kbd>⌥S</kbd>"], ["Permissions", "Accessibility; Screen Recording for <kbd>⌥S</kbd>"])]) +
+             (["Autorisations", "contrôle du Mac ; enregistrement de l'écran pour <kbd>⌥S</kbd>"], ["Permissions", "control of the Mac; Screen Recording for <kbd>⌥S</kbd>"])]) +
       h3(("À savoir", "Good to know")) +
       bullets([("Le moteur Apple travaille hors ligne une fois la paire de langues installée. Sinon, mPARLE demande avant de passer par Google.", "The Apple engine works offline once the language pair is installed. Otherwise mPARLE asks before using Google."),
                ("Google et DeepL reçoivent le texte à traduire.", "Google and DeepL receive the text to translate."),

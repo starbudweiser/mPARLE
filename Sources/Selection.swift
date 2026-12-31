@@ -1,4 +1,4 @@
-// mPARLE — lecture de la sélection (Accessibilité, repli ⌘C) et collage de la traduction.
+// mPARLE — lecture de la sélection (API d'accessibilité, repli ⌘C) et collage de la traduction.
 import AppKit
 import ApplicationServices
 import Carbon.HIToolbox
@@ -6,18 +6,17 @@ import Carbon.HIToolbox
 enum Selection {
     struct Grab { var text: String; var editable: Bool? }
 
-    static func trusted(prompt: Bool = false) -> Bool {
-        AXIsProcessTrustedWithOptions([kAXTrustedCheckOptionPrompt.takeUnretainedValue() as String: prompt] as CFDictionary)
-    }
+    /// Accès complet : mPARLE lit la sélection et envoie ⌘C et ⌘V dans n'importe quelle appli.
+    static var trusted: Bool { SystemAccess.isFull }
 
     @MainActor static func grab() async -> Grab? {
         if let g = viaAccessibility() { return g }
-        guard trusted() else { return nil }
+        guard trusted else { return nil }
         return await viaCopy()
     }
 
     private static func viaAccessibility() -> Grab? {
-        guard trusted() else { return nil }
+        guard trusted else { return nil }
         let sys = AXUIElementCreateSystemWide()
         var focused: CFTypeRef?
         guard AXUIElementCopyAttributeValue(sys, kAXFocusedUIElementAttribute as CFString, &focused) == .success, let f = focused else { return nil }
